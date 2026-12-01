@@ -28,7 +28,7 @@
 	},
 	"dependencies": {
 		"@aws-sdk/s3-request-presigner": "^3.966.0",
-		"@codegenie/serverless-express": "^4.17.1",
+		"@codegenie/serverless-express": "^5.0.0",
 		"@joi/date": "^2.1.1",
 		"axios": "^1.13.2",
 		"bcryptjs": "^3.0.3",

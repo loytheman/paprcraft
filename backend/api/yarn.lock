@@ -513,10 +513,10 @@
   resolved "https://registry.yarnpkg.com/@aws/lambda-invoke-store/-/lambda-invoke-store-0.3.0.tgz#708802d987f8e17bdf4af4de1031660ce1cdd65f"
   integrity sha512-sl4Bm6yiMNYrZKkqqDFWN0UfnWhlS8ivKxrYl+6t0gCLrqr8y3B2IqZZbFRkfaVVp7C/baApyh71P+LeE1A2sQ==
 
-"@codegenie/serverless-express@^4.17.1":
-  version "4.17.1"
-  resolved "https://registry.yarnpkg.com/@codegenie/serverless-express/-/serverless-express-4.17.1.tgz#70c30713d4ec37bda1366d55a551a55c62d5ee6d"
-  integrity sha512-B/4RRtVK2iAp5ho+qoUFxUeMaWCgSP+hNrdLJV3DWKZ1E9n9oLKdsJ6W9LQekZsD8rGD15hDadIKWKKw5i3f3A==
+"@codegenie/serverless-express@^5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@codegenie/serverless-express/-/serverless-express-5.0.0.tgz#9ba19ac951f273cfae8cdc1e767c81b2faf44890"
+  integrity sha512-7+PvSBj4KmPC8PVFDoXZp2cwTr13YIgFsZT55uJhpt7Ml1hJ3IK1Xnw36hr6GYVzLDrEW26oBZt50jamfu6kkw==
 
 "@epic-web/invariant@^1.0.0":
   version "1.0.0"

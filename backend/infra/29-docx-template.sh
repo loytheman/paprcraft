@@ -3,7 +3,7 @@
 #   1. Role $DOCX_ROLE_NAME: logs, dynamodb GetItem/UpdateItem on $TABLE (reads the template, or the submission + form + template, updates
 #      its export entry), s3:PutObject on $STORAGE_BUCKET accounts/* (the finished file). Nothing else.
 #   2. Lambda $DOCX_LAMBDA_NAME (backend/lambda/docxTemplate.js + docxRender.js + docxStyles.js and the
-#      `docx` library, zipped by backend/lambda/compile-docx-template.sh): nodejs22.x, arm64, 512 MB, 60 s,
+#      `docx` library, zipped by backend/lambda/compile-docx-template.sh): nodejs24.x, arm64, 512 MB, 60 s,
 #      env TABLE and BUCKET. Invoked asynchronously by the API (service.template.js generateExport), which
 #      is allowed to by 09-api-lambda-role.sh; the API learns the name from DOCX_LAMBDA_NAME (10-api-lambda-function.sh).
 # When an export asks for a PDF it also invokes $PDF_LAMBDA_NAME (30-pdf-convert.sh; run that after this).
@@ -58,12 +58,12 @@ if aws lambda get-function --function-name "$DOCX_LAMBDA_NAME" "${AWS[@]}" >/dev
   aws lambda update-function-code --function-name "$DOCX_LAMBDA_NAME" --zip-file "fileb://$ZIP" --architectures arm64 "${AWS[@]}" >/dev/null
   aws lambda wait function-updated-v2 --function-name "$DOCX_LAMBDA_NAME" "${AWS[@]}"
   aws lambda update-function-configuration --function-name "$DOCX_LAMBDA_NAME" "${AWS[@]}" \
-    --handler docxTemplate.handler --runtime nodejs22.x --timeout 60 --memory-size 512 \
+    --handler docxTemplate.handler --runtime nodejs24.x --timeout 60 --memory-size 512 \
     --environment "$ENVIRONMENT" >/dev/null
   echo "updated"
 else
   aws lambda create-function --function-name "$DOCX_LAMBDA_NAME" "${AWS[@]}" \
-    --runtime nodejs22.x --architectures arm64 --handler docxTemplate.handler --timeout 60 --memory-size 512 \
+    --runtime nodejs24.x --architectures arm64 --handler docxTemplate.handler --timeout 60 --memory-size 512 \
     --role "arn:aws:iam::${ACCOUNT_ID}:role/${DOCX_ROLE_NAME}" \
     --zip-file "fileb://$ZIP" \
     --environment "$ENVIRONMENT" >/dev/null

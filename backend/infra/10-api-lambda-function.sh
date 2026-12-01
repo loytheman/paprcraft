@@ -23,9 +23,10 @@
 # naive version of this script would silently wipe out anything set by hand (e.g.
 # GOOGLE_CLIENT_SECRET, which this script deliberately never sets — see _env.sh's comment).
 #
-# Runtime is nodejs22.x, not nodejs24.x (unlike the audit-trail lambda): @codegenie/serverless-
-# express ^4.17.1 still uses a callback-style handler internally, which Node.js 24's Lambda
-# runtime rejects outright (Runtime.CallbackHandlerDeprecated). nodejs22.x still supports it.
+# Runtime is nodejs24.x. Node.js 24's Lambda runtime rejects callback-style handlers
+# (Runtime.CallbackHandlerDeprecated), so the exported handler (src/app-lambda.js) must stay
+# async (event, context) with no third callback parameter. @codegenie/serverless-express v5 is
+# promise-only, which matches.
 set -euo pipefail
 
 ENV="${1:?Usage: $0 <stg|prod>}"
@@ -105,7 +106,7 @@ if [ "$FUNCTION_EXISTS" = true ]; then
   aws lambda wait function-updated --function-name "$API_LAMBDA_NAME" --profile "$PROFILE" --region "$REGION"
   aws lambda update-function-configuration \
     --function-name "$API_LAMBDA_NAME" \
-    --runtime nodejs22.x \
+    --runtime nodejs24.x \
     --role "$ROLE_ARN" \
     --layers "$LAYER_ARN" \
     --memory-size "$MEMORY_MB" \
@@ -115,7 +116,7 @@ else
   echo "Creating $API_LAMBDA_NAME..."
   aws lambda create-function \
     --function-name "$API_LAMBDA_NAME" \
-    --runtime nodejs22.x \
+    --runtime nodejs24.x \
     --architectures x86_64 \
     --handler app-lambda.handler \
     --role "$ROLE_ARN" \
